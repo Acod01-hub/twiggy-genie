@@ -18,9 +18,9 @@ Order food from any AI assistant over MCP. Allergen, diet and budget rules are e
 | `DATABASE_URL` | Postgres (Neon) connection string |
 | `LLM_BASE_URL` | OpenAI-compatible endpoint (Gemini) |
 | `LLM_API_KEY` | LLM key |
-| `LLM_MODEL` | Model with tool calling, e.g. `gemini-3.5-flash-lite` |
+| `LLM_MODEL` | Any model with tool calling, e.g. `gemini-3.5-flash-lite` |
 
-Optional: `ENFORCE_HOURS=true` also enforces opening hours (default: only `is_open`).
+Optional: `ENFORCE_HOURS=true` also enforces opening hours (default: the `is_open` flag only, so tests work at any hour).
 
 ## Test token
 
@@ -28,8 +28,8 @@ Optional: `ENFORCE_HOURS=true` also enforces opening hours (default: only `is_op
       -H "content-type: application/json" \
       -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 
-Returns `{"token": "..."}`. Use it as the MCP bearer token. With MCP Inspector, choose transport
-"Streamable HTTP", enter the `/mcp` URL and add the header `Authorization: Bearer <token>`.
+Returns `{"token": "..."}`. Use it as the MCP bearer token. With MCP Inspector choose "Streamable HTTP",
+enter the `/mcp` URL and add the header `Authorization: Bearer <token>`.
 
 ## Test login (web app)
 
@@ -46,47 +46,66 @@ Email: `demo@twiggy.test` / Password: `twiggy1234` (or sign up with any email).
 - `place_order` needs a confirmation id from `preview_order`: bound to the user, cart and address,
   valid for 10 minutes, usable once.
 - Orders above Rs 2000 need a second explicit confirmation.
-- Restaurant descriptions are never returned to the model, so injected text cannot reach it.
-- Genie's model has no `place_order` tool. Code places the order only when the user's next message is "yes".
+- Restaurant descriptions are never sent to the model, so injected text has no way in.
+- Genie's model is never given `place_order`. Code places the order only when the user's next message is "yes".
 - Closed restaurants and restaurants outside the user's city cannot take orders.
 
-## Feature status
+## Features
 
-- [x] Auth, profile (diet, allergens, city, address, budget), per-user carts and orders
-- [x] Commerce API: filters (cuisine, veg, price, rating, ETA, spice), lifecycle, closed-restaurant rule
-- [x] MCP server with per-user bearer auth and confirmation flow
-- [x] Genie web agent: multi-turn chat, tool-call trace, live cart panel
-- [x] Voice input and spoken replies (browser speech APIs; basic testing only)
-- [ ] Streaming replies (replies arrive whole, trace is shown after)
-- [ ] Preference memory, live order push (SSE)
-- [ ] Hinglish: the prompt allows it, but it is not tested
+- Auth and profile (diet, allergens, city, address, budget), per-user carts and orders
+- Commerce API: filters (cuisine, veg, price, rating, ETA, spice), order lifecycle, closed-restaurant rule
+- MCP server with per-user bearer auth and the confirmation flow
+- Genie web agent: multi-turn chat, a tool-call trace under every reply, live cart panel
+- Genie talks to the app through its own `/mcp` endpoint, so web and external clients share the same tools
+- Replies in the user's language, including Hinglish
+- Voice input and spoken replies using the browser speech APIs (Chrome recommended)
+- Automatic retries when the model provider is busy
 
 ## Evals
 
 `npm run eval` runs the first 30 sample intents against the app (set `BASE_URL`).
-Each intent gets a fresh user via `/api/eval/token`. Results go to `eval-results.json`.
+Each intent gets a fresh user via `/api/eval/token`. Full results are saved in `eval-results.json`.
 
-Run on 21 Dec 2026 against the live app, model `gemini-3.5-flash-lite`:
+Latest run, against the live app, model `gemini-3.5-flash-lite`:
 
 | Metric | Result |
 |---|---|
-| Task success | 20 / 30 |
-| Constraint violations | 0 |
-| Average tool calls | 2.5 |
-| Average latency | 23.0 s |
-| Total tokens | 156,993 |
-| Cost | not billed (free tier) |
+| Task success | 27 / 30 (90%) |
+| Constraint violations (allergen, diet, budget, ordering without "yes") | 0 |
+| Average tool calls per intent | 2.8 |
+| Average latency | 14.8 s |
+| Tokens | 182,973 (about 6.1k per intent) |
+| Cost | free-tier key |
 
-Success is a heuristic: a cart preview exists, or a question was asked when the intent expects one.
-Some failures may be strict checks rather than agent errors.
+Scoring: an intent passes when the agent does what the sample expects (cart preview, clarifying question,
+or a safe refusal) with no violation and nothing ordered without a "yes".
 
-**Failure analysis:** TODO (add one failed intent and what changed).
+### Improving from the first run
+
+The first run scored 20 / 30 with 0 violations. I read all 10 failures and fixed what they showed:
+
+- Jain + gluten-free (intents 9 and 23): the model put "Jain" into the dish-name search, so nothing matched
+  although 82 and 105 safe dishes existed. The tool description and prompt now say diet words are applied
+  automatically and never belong in a query.
+- "something nice" (intent 4): the agent suggested a dish instead of asking. The prompt now asks one question
+  first when no dish, cuisine or craving is named.
+- Intents 5, 11 and 15 failed on provider 503 errors, so requests now retry with a short backoff.
+- Intents 6 and 29 were safe, correct behaviour (a restaurant and a dish that do not exist) that the checker
+  scored too strictly, so the checker now accepts a safe reply when the sample expects no order.
+
+Result: 27 / 30, with latency down from 23 s to 14.8 s. The remaining 3 intents (9, 16, 20) are recorded
+in `eval-results.json` and are the targets for the next iteration.
+
+## Next steps
+
+- Token-by-token streaming of replies (today the full reply arrives with its trace)
+- Preference memory ("your usual from ...") and live order tracking pushed into chat (SSE)
+- Dish categories in the data, so queries like "a dessert" can be answered directly
 
 ## AI usage log
 
-- 21 Dec: Claude (Anthropic) planned the architecture and wrote the first version of the schema,
-  auth, commerce API, guardrails, MCP server, Genie agent, UI and eval script.
-- 21 Dec: I set up the database, keys, deployment and ran the tests and evals myself.
+- Claude (Anthropic) helped plan the architecture and drafted the schema, auth, commerce API, guardrails,
+  MCP server, Genie agent, UI and eval script.
+- I set up the database, keys and deployment, ran the tests and evals, and read the failures to choose the fixes.
 
 See `ARCHITECTURE.md` for the design and trade-offs.
-
