@@ -36,7 +36,7 @@ type Tool = { description: string; input: z.ZodRawShape; output: z.ZodRawShape; 
 export const tools: Record<string, Tool> = {
   search_restaurants: {
     description: "Search open restaurants in the user's city. Returns only dishes safe for the user's diet and allergens.",
-    input: { query: z.string().optional().describe("dish name"), cuisine: z.string().optional(),
+    input: { query: z.string().optional().describe("dish name only, like biryani; never diet or allergy words, those are applied automatically"), cuisine: z.string().optional(),
       veg: z.boolean().optional(), max_price: z.number().optional(), min_rating: z.number().optional(),
       max_eta: z.number().optional(), min_spice: z.number().optional(), max_spice: z.number().optional() },
     output: { restaurants: z.array(z.object({ restaurant_id: z.string(), name: z.string(), cuisine: z.string(),
