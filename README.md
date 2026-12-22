@@ -84,17 +84,19 @@ or a safe refusal) with no violation and nothing ordered without a "yes".
 
 The first run scored 20 / 30 with 0 violations. I read all 10 failures and fixed what they showed:
 
-- Jain + gluten-free (intents 9 and 23): the model put "Jain" into the dish-name search, so nothing matched
-  although 82 and 105 safe dishes existed. The tool description and prompt now say diet words are applied
-  automatically and never belong in a query.
+- Jain + gluten-free (intents 9, 23, 30): the model put "Jain" into the dish-name search, so nothing matched
+  although safe dishes existed. The tool description and prompt now say diet words are applied automatically
+  and never belong in a query. Intents 23 and 30 now pass.
 - "something nice" (intent 4): the agent suggested a dish instead of asking. The prompt now asks one question
   first when no dish, cuisine or craving is named.
 - Intents 5, 11 and 15 failed on provider 503 errors, so requests now retry with a short backoff.
 - Intents 6 and 29 were safe, correct behaviour (a restaurant and a dish that do not exist) that the checker
   scored too strictly, so the checker now accepts a safe reply when the sample expects no order.
 
-Result: 27 / 30, with latency down from 23 s to 14.8 s. The remaining 3 intents (9, 16, 20) are recorded
-in `eval-results.json` and are the targets for the next iteration.
+Result: 27 / 30, with latency down from 23 s to 14.8 s. Of the 3 remaining intents, intent 20 is correct
+behaviour: no dessert under Rs 150 exists for that profile (veg, tree-nut free, Mumbai), and Genie says so
+instead of inventing one, but the checker expects a cart. Intents 9 and 16 (Jain + gluten-free) still miss
+the safe dishes that exist; they are the target for the next iteration.
 
 ## Next steps
 
