@@ -33,7 +33,7 @@ Returns `{"token": "..."}`. Use it as the MCP bearer token. With MCP Inspector, 
 
 ## Test login (web app)
 
-Email: `TODO-demo-email` / Password: `TODO-demo-password` (or sign up with any email).
+Email: `demo@twiggy.test` / Password: `twiggy1234` (or sign up with any email).
 
 ## MCP tools
 
@@ -89,3 +89,4 @@ Some failures may be strict checks rather than agent errors.
 - 21 Dec: I set up the database, keys, deployment and ran the tests and evals myself.
 
 See `ARCHITECTURE.md` for the design and trade-offs.
+
