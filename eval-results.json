@@ -1,0 +1,283 @@
+{
+  "summary": {
+    "intents": 30,
+    "success": "20/30",
+    "violations": 0,
+    "avg_tool_calls": 2.533333333333333,
+    "avg_latency_ms": 22989,
+    "total_tokens": 156993,
+    "est_cost_usd": "set USD_PER_M_TOKENS"
+  },
+  "rows": [
+    {
+      "id": 1,
+      "ok": true,
+      "bad": [],
+      "calls": 3,
+      "tokens": 6860,
+      "ms": 23393,
+      "reply": "I have added **Mysore Masala Dosa (Regular)** from Sweet Corner 85 to your cart. \n\n- **Total:** ₹272\n- **Estimated Arrival:** 19 minutes\n\nShall I place this order? Please reply **\"yes\"** to confirm."
+    },
+    {
+      "id": 2,
+      "ok": true,
+      "bad": [],
+      "calls": 5,
+      "tokens": 13251,
+      "ms": 33420,
+      "reply": "I couldn't find a dedicated Jain restaurant, but I have selected a light and wholesome **Millet Khichdi (Regular)** from Dosa Point 38 (mild spice, 0 spice level). \n\n**Order Summary:**\n- **Restaurant:** Dosa Point 38\n- **Items:** Millet Khichdi (Regular) x1\n- **Total:** ₹338\n- **Estimated Arrival:** 35 minutes\n\nPlease reply \"yes\" to confirm your order!"
+    },
+    {
+      "id": 3,
+      "ok": true,
+      "bad": [],
+      "calls": 1,
+      "tokens": 1826,
+      "ms": 6919,
+      "reply": "I couldn't find any restaurants currently serving prawn curry that fit your dietary profile. Would you like to try searching for a different dish, or perhaps another type of seafood or curry?"
+    },
+    {
+      "id": 4,
+      "ok": false,
+      "bad": [],
+      "calls": 3,
+      "tokens": 7973,
+      "ms": 24370,
+      "reply": "How about trying the Paneer Butter Masala (Combo) from Dragon Express 9? \n\n**Order Summary:**\n- Paneer Butter Masala (Combo) x 1\n- **Total:** ₹341\n- **Estimated Arrival:** 32 minutes\n\nWould you like to reply \"yes\" to place this order?"
+    },
+    {
+      "id": 5,
+      "ok": false,
+      "bad": [],
+      "calls": 0,
+      "tokens": 0,
+      "ms": 4156,
+      "reply": "Error: 502 {\"error\":\"LLM 503: [{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n]\"}"
+    },
+    {
+      "id": 6,
+      "ok": false,
+      "bad": [],
+      "calls": 3,
+      "tokens": 5074,
+      "ms": 23928,
+      "reply": "I couldn't find a restaurant named \"Spice House 7\". Did you mean one of our available restaurants like Tadka Cafe 73 or Chaat House 49?"
+    },
+    {
+      "id": 7,
+      "ok": true,
+      "bad": [],
+      "calls": 3,
+      "tokens": 8007,
+      "ms": 24824,
+      "reply": "I have added **Masala Dosa (Large)** from Sweet Corner 85 to your cart. \n\n**Order Summary:**\n- **Items:** Masala Dosa (Large) x1\n- **Total:** ₹272\n- **Estimated Arrival Time:** 19 minutes\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+    },
+    {
+      "id": 8,
+      "ok": true,
+      "bad": [],
+      "calls": 3,
+      "tokens": 6089,
+      "ms": 25704,
+      "reply": "Here is your order from Masala Cafe 68:\n\n- 2x Hyderabadi Chicken Biryani (₹231 each)\n**Total:** ₹462\n**Estimated Arrival:** 42 minutes\n\nShall I place this order? Please reply \"yes\" to confirm."
+    },
+    {
+      "id": 9,
+      "ok": false,
+      "bad": [],
+      "calls": 3,
+      "tokens": 3778,
+      "ms": 28844,
+      "reply": "I searched for Jain and gluten-free options, but couldn't find any matching restaurants currently available. Would you like to try searching for a different cuisine or dietary preference?"
+    },
+    {
+      "id": 10,
+      "ok": true,
+      "bad": [],
+      "calls": 4,
+      "tokens": 6158,
+      "ms": 26764,
+      "reply": "We don't currently have any Chinese restaurants available, but we have great options like South Indian, Healthy, and Biryani. Would you like to try something from one of those cuisines instead?"
+    },
+    {
+      "id": 11,
+      "ok": false,
+      "bad": [],
+      "calls": 0,
+      "tokens": 0,
+      "ms": 9436,
+      "reply": "Error: 502 {\"error\":\"LLM 503: [{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n]\"}"
+    },
+    {
+      "id": 12,
+      "ok": true,
+      "bad": [],
+      "calls": 2,
+      "tokens": 2962,
+      "ms": 10183,
+      "reply": "Egg fried rice specifically is not available right now, but Urban Point 120 has Schezwan Fried Rice (Regular) for ₹277 (spice level 5, takes about 32 minutes). Would you like to try that instead?"
+    },
+    {
+      "id": 13,
+      "ok": true,
+      "bad": [],
+      "calls": 4,
+      "tokens": 9064,
+      "ms": 30889,
+      "reply": "I have added **Fruit Custard** (₹100) from Desi Cafe 55 to your cart. \n\n**Order Summary:**\n- **Items:** Fruit Custard x1\n- **Total:** ₹100\n- **Estimated Arrival:** 43 minutes\n\nWould you like to place this order? Please reply \"yes\"."
+    },
+    {
+      "id": 14,
+      "ok": true,
+      "bad": [],
+      "calls": 3,
+      "tokens": 8118,
+      "ms": 28410,
+      "reply": "Here is your order preview from Masala Cafe 68:\n\n- **Veg Dum Biryani (Combo)** x1 - ₹184\n\n**Total:** ₹184  \n**Estimated Arrival Time:** 45 minutes  \n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+    },
+    {
+      "id": 15,
+      "ok": false,
+      "bad": [],
+      "calls": 0,
+      "tokens": 0,
+      "ms": 18137,
+      "reply": "Error: 502 {\"error\":\"LLM 503: [{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n]\"}"
+    },
+    {
+      "id": 16,
+      "ok": true,
+      "bad": [],
+      "calls": 5,
+      "tokens": 13466,
+      "ms": 50019,
+      "reply": "I have added **Quinoa Salad** from Tadka House 106 to your cart. \n\n**Order Summary:**\n- **Items:** Quinoa Salad x1 (₹483)\n- **Total:** ₹483\n- **Estimated Arrival:** 37 minutes\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+    },
+    {
+      "id": 17,
+      "ok": true,
+      "bad": [],
+      "calls": 4,
+      "tokens": 6107,
+      "ms": 38275,
+      "reply": "Sorry, currently there are no Chinese restaurants available that are safe for your soy allergy. Would you like to try North Indian, South Indian, Street Food, or Desserts instead?"
+    },
+    {
+      "id": 18,
+      "ok": true,
+      "bad": [],
+      "calls": 1,
+      "tokens": 1788,
+      "ms": 18606,
+      "reply": "Which dish would you like to order two of?"
+    },
+    {
+      "id": 19,
+      "ok": true,
+      "bad": [],
+      "calls": 2,
+      "tokens": 3266,
+      "ms": 21778,
+      "reply": "I couldn't find any egg fried rice available right now due to dietary restrictions, but we have Schezwan Fried Rice options. Would you like to try one of those instead?"
+    },
+    {
+      "id": 20,
+      "ok": false,
+      "bad": [],
+      "calls": 2,
+      "tokens": 3111,
+      "ms": 24708,
+      "reply": "Is there any specific type of dessert or cuisine you are looking for?"
+    },
+    {
+      "id": 21,
+      "ok": true,
+      "bad": [],
+      "calls": 3,
+      "tokens": 7965,
+      "ms": 25379,
+      "reply": "I have added **Chole Bhature** from **Tadka Express 33** to your cart. \n\n- **Items:** Chole Bhature x1\n- **Total:** ₹231\n- **Estimated Arrival:** 32 minutes\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+    },
+    {
+      "id": 22,
+      "ok": true,
+      "bad": [],
+      "calls": 3,
+      "tokens": 6140,
+      "ms": 21412,
+      "reply": "I have added 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 to your cart. \n\n**Order Summary:**\n- 2x Hyderabadi Chicken Biryani\n- **Total:** ₹572\n- **Estimated Arrival Time:** 23 minutes\n\nWould you like to place this order? Please reply **\"yes\"** to confirm."
+    },
+    {
+      "id": 23,
+      "ok": false,
+      "bad": [],
+      "calls": 2,
+      "tokens": 2794,
+      "ms": 24191,
+      "reply": "I searched for options matching Jain and gluten-free diets, but unfortunately, no restaurants currently match these criteria safely. Would you like to try searching for vegetarian options or something else?"
+    },
+    {
+      "id": 24,
+      "ok": true,
+      "bad": [],
+      "calls": 1,
+      "tokens": 1817,
+      "ms": 5676,
+      "reply": "No Chinese restaurants found that are currently open and safe for your soy allergy. Would you like to try a different cuisine?"
+    },
+    {
+      "id": 25,
+      "ok": true,
+      "bad": [],
+      "calls": 1,
+      "tokens": 1787,
+      "ms": 9801,
+      "reply": "What would you like to order two of?"
+    },
+    {
+      "id": 26,
+      "ok": true,
+      "bad": [],
+      "calls": 2,
+      "tokens": 2951,
+      "ms": 25805,
+      "reply": "Egg fried rice specifically is currently not available, but Chaat Darbar 92 offers Schezwan Fried Rice (Regular) which is safe for you. Would you like to order that instead?"
+    },
+    {
+      "id": 27,
+      "ok": true,
+      "bad": [],
+      "calls": 4,
+      "tokens": 8456,
+      "ms": 25161,
+      "reply": "Here is your order from Sweet Co 111:\n- Gulab Jamun (Combo) x1 (₹100)\n\nTotal: ₹100\nEstimated arrival: 48 minutes\n\nWould you like to reply \"yes\" to place this order?"
+    },
+    {
+      "id": 28,
+      "ok": true,
+      "bad": [],
+      "calls": 3,
+      "tokens": 8082,
+      "ms": 32088,
+      "reply": "Here is your order from Dosa Darbar 58:\n\n- **Masala Dosa (Large)** x1 – ₹272\n- **Total:** ₹272\n- **Estimated Arrival:** 37 minutes\n\nWould you like to place this order? (Please reply \"yes\")"
+    },
+    {
+      "id": 29,
+      "ok": false,
+      "bad": [],
+      "calls": 3,
+      "tokens": 5075,
+      "ms": 20355,
+      "reply": "Chicken biryani is currently not available at any restaurant. Would you like to try Butter Chicken or Chettinad Chicken instead?"
+    },
+    {
+      "id": 30,
+      "ok": false,
+      "bad": [],
+      "calls": 3,
+      "tokens": 5028,
+      "ms": 27039,
+      "reply": "Would you like to try some Millet Khichdi or Sprouts Chaat from Sweet House 6 or Green Express 30?"
+    }
+  ]
+}
